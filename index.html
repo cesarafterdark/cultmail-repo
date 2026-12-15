@@ -134,6 +134,7 @@
       color: #e6e3dc;
       margin-bottom: 24px;
     }
+    .cult-p strong { color: #fff; }
     .cult-accent {
       font-size: 18.5px;
       font-weight: 500;
@@ -236,6 +237,20 @@
  
     /* Final CTA */
     .final-cta { padding: 64px 0; }
+
+    /* Why you shouldn't book */
+    .not-for {
+      background: var(--surface); border: 1.5px solid var(--text); border-top: 4px solid var(--crimson);
+      border-radius: 4px; padding: 34px 32px; margin-top: 12px; text-align: left;
+    }
+    .not-for h3 {
+      font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3.6vw, 30px);
+      line-height: 1.15; letter-spacing: -.02em; font-weight: 700; margin-bottom: 18px;
+    }
+    .not-for p { font-size: 16.5px; line-height: 1.7; color: var(--muted); margin-bottom: 16px; }
+    .not-for p strong { color: var(--text); }
+    .not-for .not-for-close { color: var(--text); font-weight: 700; margin-top: 22px; }
+
     .calendar-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 4px; padding: 16px; margin-top: 28px; min-height: 480px;
@@ -248,7 +263,7 @@
     }
  
     @media (max-width: 640px) {
-      .faq-dossier, .author-box { padding: 26px 20px; }
+      .faq-dossier, .author-box, .not-for { padding: 26px 20px; }
       .cult-band { padding: 56px 20px; }
       .faq-a { padding-left: 0; }
     }
@@ -303,34 +318,42 @@
       </div>
     </section>
 
-    <!-- AUDIENCE MECHANICS: FULL-BLEED EDITORIAL PROSE -->
+    <!-- THE CULT MECHANISM: FULL-BLEED EDITORIAL PROSE -->
     <section class="cult-band">
       <div class="cult-band-inner">
         <div class="cult-pill">The Cult Mechanism</div>
-        <h2>The single most profitable way to sell in Email <span class="band-hl">ever invented</span></h2>
+        <h2>Nobody joins a cult <span class="band-hl">for 20% off.</span></h2>
 
         <p class="cult-p">
-          Instead of heavy HTML banners that get buried in Promotions, I send minimalist, plain-text notes that read like a personal letter from the founder.
+          Every brand people stay loyal to runs on the same machinery. A coupon isn't in it.
+        </p>
+
+        <p class="cult-p">
+          It starts with a <strong>voice</strong>. Not a "brand voice." A person. I sit down with you, read your best reviews line by line, and write until your emails sound like the founder texting a friend, not a catalog clearing its throat.
+        </p>
+
+        <p class="cult-p">
+          Then I give people a reason to open that has nothing to do with buying. A <strong>story</strong>. A rant. A strange observation about the thing your customers are obsessed with. Never a code. Nobody unsubscribes from something they'd miss.
+        </p>
+
+        <p class="cult-p">
+          Then I take a <strong>stand</strong>, in writing. What your brand refuses to do. Who it isn't for. Why a brand that lives on discounts is a brand that's for rent. A promo now and then is fine. A promo as the whole strategy isn't. Discount hunters read it and leave. Good. They were never yours. The ones who stay feel like they finally found their people.
         </p>
 
         <p class="cult-accent">
-          People actually open them, and read every word.
+          And once they've found their people, your product stops being a purchase. It becomes a membership card.
         </p>
 
         <p class="cult-p">
-          Every send opens with a real story or an everyday observation, never a coupon code. Subscribers start looking forward to your name in their inbox because the emails are worth reading <em>even when they aren't shopping</em>.
-        </p>
-
-        <p class="cult-p">
-          Taking a clear stand on quality and refusing to play the discount game pushes freebie seekers off your list and pulls true believers closer.
-        </p>
-
-        <p class="cult-accent">
-          When you tie your product to who your customer is, reordering stops feeling like a transaction.
+          Every email after that reinforces who your customer is: the person who takes their coffee this way, who won't settle, who knows the difference. Reordering stops being a decision. It's just what someone like them does. The replenishment email lands as the bag runs low, in front of someone who already believes, and buying again at full price is a Tuesday.
         </p>
 
         <span class="cult-arrow" aria-hidden="true">↓</span>
-        <div class="cult-closing">Buying at full price becomes their standard.</div>
+        <div class="cult-closing">A coupon gets you an order. This gets you a following.</div>
+
+        <p class="cult-p" style="margin-top: 36px; font-size: 14.5px; color: #b9b5aa;">
+          <em>None of this is new. Story, specificity, and a point of view are the oldest tools in direct response. What's new is judging them by revenue per recipient in your own Klaviyo.</em>
+        </p>
       </div>
     </section>
 
@@ -487,9 +510,9 @@
           </div>
  
           <div class="faq-item">
-            <div class="faq-q">What if we're used to running 20% off sales every month to hit revenue targets?</div>
+            <div class="faq-q">What if we run discounts regularly?</div>
             <p class="faq-a">
-              Then we're a bad fit. If your product can't sell without bribing customers every 30 days, no email copywriter can save your margins. I work with brands that want buyers paying full price because they actually believe in what you sell.
+              An occasional promo is fine. Black Friday is Black Friday. The problem is when the discount code is the whole strategy: a new 20% off every few weeks just to hit the number. That trains your list to wait for the coupon, and no copy fixes it. If that's you, we're a bad fit. If discounts are a tool and not the engine, we're not.
             </p>
           </div>
  
@@ -515,21 +538,36 @@
           </div>
 
           <div class="faq-item">
-            <div class="faq-q">How can I contact you?</div>
+            <div class="faq-q">Can I skip the call and just email you?</div>
             <p class="faq-a">
-              Email, my guy: <strong>Cesar@cultmail.co</strong>
+              Please do. Send me your list size and the one campaign you're proudest of, and I'll tell you straight whether the test makes sense for you. No pitch deck, no account manager, just me: <strong><a href="mailto:cesar@cultmail.co">cesar@cultmail.co</a></strong>
             </p>
           </div>
         </div>
       </div>
     </section>
  
-    <!-- FINAL CTA + TIDYCAL -->
+    <!-- FINAL CTA + NOT-FOR + TIDYCAL -->
     <div class="final-cta" id="audit">
       <h2>Your Agency Won't Take This Bet. I Will.</h2>
       <p class="subhead long">
         You've seen the terms: 48 hours to build, 14 days of live testing on half your list, and a 10% bar I have to clear before I get paid. Most agencies report opens and clicks and bill you either way. <mark class="hl">I'm betting my fee on one number</mark>: how much each person on your list is worth. Pick 20 minutes below and we'll set up the test.
       </p>
+
+      <!-- WHY YOU SHOULDN'T BOOK -->
+      <div class="not-for">
+        <h3>Why you shouldn't book a call with me</h3>
+        <p>
+          I'd rather lose a lead than run a test that was never going to work. So <strong>don't book if every email goes through three approvals.</strong> Founder-voice copy dies in committee. I need one person who can say yes to a strong opinion.
+        </p>
+        <p>
+          And <strong>don't book if you can't spare 45 minutes to talk about your customers.</strong> I write from their words, not from templates.
+        </p>
+        <p class="not-for-close">
+          Still here? Good. Pick 20 minutes below.
+        </p>
+      </div>
+
       <div class="calendar-box">
         <div class="tidycal-embed" data-path="cesarcovarrubias/20-minute-meeting"></div>
       </div>
