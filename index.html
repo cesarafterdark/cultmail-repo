@@ -90,32 +90,25 @@
     }
 
     /* Audience / Cult Mechanics */
-    .mechanism-block {
-      margin-top: 32px;
-      text-align: left;
-    }
-    .mechanism-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 16px;
-      letter-spacing: -0.015em;
-      color: var(--text);
-    }
     .mechanism-list {
       list-style: none;
       border-top: 1px solid var(--border);
+      margin-top: 28px;
+      text-align: left;
     }
     .mechanism-list li {
-      padding: 16px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: baseline;
       gap: 12px;
       font-size: 16.5px;
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--muted);
+    }
+    .mechanism-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
     .mechanism-list li::before {
       content: "■";
@@ -271,31 +264,33 @@
       <div class="callout-box">
         <strong>My rule is simple:</strong> Price shoppers who only buy with a 20% code don't belong to your brand. They belong to the discount aisle. When your emails read like sharp, entertaining notes from the founder instead of a corporate catalog, subscribers look forward to opening them and buy at full price.
       </div>
-      <div class="mechanism-block">
-        <h2 class="mechanism-title">How I wire your list to buy at full price</h2>
-        <ul class="mechanism-list">
-          <li>
-            <div>
-              <strong>[Pilar 1: Voz / Formato (ej. Plain-text founder notes)]:</strong> [Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>[Pilar 2: Entretenimiento / Historia (ej. Story-first emails)]:</strong> [Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>[Pilar 3: Polarización / Filtro (ej. Clear stands that repel freebie seekers)]:</strong> [Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].
-            </div>
-          </li>
-          <li>
-            <div>
-              <strong>[Pilar 4: Identidad / Hábito (ej. Buying into a standard, not a markdown)]:</strong> [Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].
-            </div>
-          </li>
-        </ul>
-      </div>
+    </section>
+
+    <!-- AUDIENCE MECHANICS -->
+    <section>
+      <h2>How I Wire Your List to Buy at Full Price</h2>
+      <ul class="mechanism-list">
+        <li>
+          <div>
+            <strong>[Pilar 1: Voz / Formato (ej. Plain-text founder notes)]:</strong> [Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>[Pilar 2: Entretenimiento / Historia (ej. Story-first emails)]:</strong> [Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>[Pilar 3: Polarización / Filtro (ej. Clear stands that repel freebie seekers)]:</strong> [Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>[Pilar 4: Identidad / Hábito (ej. Buying into a standard, not a markdown)]:</strong> [Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].
+          </div>
+        </li>
+      </ul>
     </section>
  
     <!-- THE METRIC -->
@@ -332,9 +327,9 @@
       <div class="grid-3">
         <div class="card">
           <span class="card-num">01 / Campaigns</span>
-          <h3>Full-Price Revenue on Send Days</h3>
+          <h3>Three Hand-Written Sends Every Week</h3>
           <p>
-            Three story-driven campaigns a week, written by hand. Each one is measured by revenue per recipient and by whether it sold without a discount code. A campaign that only wins with 20% off counts as a loss.
+            I handle research, angles, copy, and Klaviyo scheduling for three weekly campaigns. Every send is judged strictly by revenue per recipient at full retail price. If it only sells with a coupon, it counts as a loss.
           </p>
         </div>
         <div class="card">
