@@ -89,52 +89,54 @@
       padding: 22px 24px; margin-top: 28px; font-size: 16.5px; text-align: left;
     }
 
-    /* Audience / Cult Mechanics */
-    .mechanism-band {
-      background: var(--text);
-      color: var(--bg);
-      padding: 52px 36px;
-      border-radius: 4px;
-    }
-    .mechanism-band .eyebrow {
-      color: #ff8a80;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .mechanism-band h2 {
-      color: #fff;
-      margin-bottom: 36px;
-    }
-    .mechanism-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px 32px;
-      border-top: 1px solid #2e2e2e;
-      padding-top: 32px;
+    /* Cult Mechanism: receipt */
+    .mechanism .eyebrow { text-align: center; color: var(--crimson); margin-bottom: 12px; }
+    .receipt {
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
+      position: relative; max-width: 440px; margin: 48px auto 8px;
+      background: var(--surface); color: var(--text);
+      padding: 34px 28px 30px; font-family: var(--mono); font-size: 14.5px; line-height: 1.55;
       text-align: left;
+      filter: drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 12px 20px rgba(20,20,20,.07));
     }
-    .mechanism-item-num {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ff8a80;
-      display: block;
-      margin-bottom: 6px;
-      letter-spacing: 0.04em;
+    .receipt::before, .receipt::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 8px;
+      background-repeat: repeat-x; background-size: 16px 8px;
     }
-    .mechanism-item h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 8px;
-      line-height: 1.3;
+    .receipt::before {
+      top: -7px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8L8 0l8 8z' fill='%23fff'/%3E%3C/svg%3E");
     }
-    .mechanism-item p {
-      font-size: 15.5px;
-      line-height: 1.6;
-      color: #c9c5bc;
-      margin: 0;
+    .receipt::after {
+      bottom: -7px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0l8 8 8-8z' fill='%23fff'/%3E%3C/svg%3E");
     }
+    .receipt p, .receipt h3 { margin: 0; }
+    .r-head { text-align: center; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1.5px dashed var(--text); }
+    .r-brand { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+    .r-brand span { color: var(--crimson); }
+    .r-sub { margin-top: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .r-item + .r-item { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .r-line { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .r-leader { flex: 1 1 20px; min-width: 12px; border-bottom: 2px dotted #b9b4a6; transform: translateY(-3px); }
+    .r-line .r-price { color: var(--crimson); }
+    .r-item h3 { font-size: 15.5px; font-weight: 700; line-height: 1.35; margin: 6px 0 4px; }
+    .r-item p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+    .r-zero { margin-top: 20px; padding-top: 18px; border-top: 1.5px dashed var(--text); }
+    .r-zero .r-price { color: var(--text); }
+    .r-total {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin-top: 18px; padding-top: 14px; border-top: 4px double var(--text);
+      font-size: 20px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+    }
+    .r-total span:last-child { color: var(--crimson); }
+    .r-foot { text-align: center; margin-top: 26px; }
+    .r-stamp {
+      display: inline-block; transform: rotate(-7deg);
+      border: 3px double var(--crimson); color: var(--crimson);
+      padding: 6px 16px; font-size: 18px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    }
+    .r-thanks { margin-top: 20px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
     .formula {
       font-family: Georgia, serif; font-size: clamp(18px, 3vw, 22px); font-weight: 700;
@@ -228,7 +230,6 @@
  
     @media (max-width: 640px) {
       .faq-dossier, .author-box { padding: 26px 20px; }
-      .mechanism-band { padding: 40px 22px; }
       .faq-a { padding-left: 0; }
     }
     @media (min-width: 640px) {
@@ -237,7 +238,10 @@
       .author-copy h2, .author-copy p { text-align: left; }
     }
     @media (min-width: 680px) {
-      .case-grid, .metric-grid, .mechanism-grid { grid-template-columns: 1fr 1fr; }
+      .case-grid, .metric-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .receipt { padding: 28px 20px 26px; font-size: 14px; }
     }
   </style>
 </head>
@@ -282,36 +286,50 @@
       </div>
     </section>
 
-    <!-- AUDIENCE MECHANICS -->
-    <section>
-      <div class="mechanism-band">
-        <div class="eyebrow">The Cult Mechanism</div>
-        <h2>How I Wire Your List to Buy at Full Price</h2>
-        <div class="mechanism-grid">
-          <div class="mechanism-item">
-            <span class="mechanism-item-num">01 / FORMAT</span>
-            <h3>[Título corto Pilar 1 (ej. Plain-text founder notes)]</h3>
-            <p>[Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].</p>
-          </div>
-          <div class="mechanism-item">
-            <span class="mechanism-item-num">02 / HOOK</span>
-            <h3>[Título corto Pilar 2 (ej. Story-first emails)]</h3>
-            <p>[Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].</p>
-          </div>
-          <div class="mechanism-item">
-            <span class="mechanism-item-num">03 / FILTER</span>
-            <h3>[Título corto Pilar 3 (ej. Clear stands that repel freebie seekers)]</h3>
-            <p>[Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].</p>
-          </div>
-          <div class="mechanism-item">
-            <span class="mechanism-item-num">04 / RETENTION</span>
-            <h3>[Título corto Pilar 4 (ej. Buying into a standard, not a markdown)]</h3>
-            <p>[Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].</p>
-          </div>
+    <!-- AUDIENCE MECHANICS: RECEIPT -->
+    <section class="mechanism">
+      <div class="eyebrow">The Cult Mechanism</div>
+      <h2>How I Wire Your List to Buy at Full Price</h2>
+      <p>Four things go into every email I write. Notice what's missing from the bill.</p>
+
+      <div class="receipt">
+        <div class="r-head">
+          <div class="r-brand">Cultmail<span>.</span></div>
+          <div class="r-sub">What goes into one full-price buyer</div>
+        </div>
+
+        <div class="r-item">
+          <div class="r-line"><span>01 Format</span><i class="r-leader"></i><span class="r-price">Included</span></div>
+          <h3>Minimalist, copy-focused emails</h3>
+          <p>No banners, no wall of product tiles. One column, one idea, one link, so the words do the selling.</p>
+        </div>
+        <div class="r-item">
+          <div class="r-line"><span>02 Hook</span><i class="r-leader"></i><span class="r-price">Included</span></div>
+          <h3>Story-first openings</h3>
+          <p>Every send opens with a small story or an everyday observation, never a discount. People read it because it's worth reading.</p>
+        </div>
+        <div class="r-item">
+          <div class="r-line"><span>03 Filter</span><i class="r-leader"></i><span class="r-price">Included</span></div>
+          <h3>Clear stands that repel freebie seekers</h3>
+          <p>A firm point of view on price and quality turns away coupon-only buyers and draws the ones who share your standards.</p>
+        </div>
+        <div class="r-item">
+          <div class="r-line"><span>04 Retention</span><i class="r-leader"></i><span class="r-price">Included</span></div>
+          <h3>Buying into a standard, not a markdown</h3>
+          <p>I tie the product to who your customer is, so reordering at full price feels like staying true to themselves.</p>
+        </div>
+
+        <div class="r-line r-zero"><span>Discount code</span><i class="r-leader"></i><span class="r-price">$0.00</span></div>
+
+        <div class="r-total"><span>Total</span><span>Full price</span></div>
+
+        <div class="r-foot">
+          <div class="r-stamp" aria-hidden="true">Paid in full</div>
+          <div class="r-thanks">Thank you for not asking for a coupon</div>
         </div>
       </div>
     </section>
- 
+
     <!-- THE METRIC -->
     <section>
       <h2>One Number Decides Everything: Revenue Per Subscriber.</h2>
@@ -376,7 +394,7 @@
         <li>
           <span class="step-badge">HOUR 0-48</span>
           <div>
-            <strong>48-Hour Campaign Build:</strong> I study your recent campaigns, write my first plain-text newsletter, and set up the A/B test in your Klaviyo in under 48 hours. $0 upfront.
+            <strong>48-Hour Campaign Build:</strong> I study your recent campaigns, write my first minimalist, copy-focused newsletter, and set up the A/B test in your Klaviyo in under 48 hours. $0 upfront.
           </div>
         </li>
         <li>
@@ -409,7 +427,7 @@
           <span class="case-tag">DTC Supplements / Consumables</span>
           <div class="case-metric">$0.14 → $0.41 Revenue Per Recipient</div>
           <p>
-            Replaced weekly graphic promo blasts with 3 plain-text, founder-voice campaigns a week, lifting campaign revenue per recipient by 192% in 60 days at full retail price.
+            Replaced weekly graphic promo blasts with 3 minimalist, copy-focused, founder-voice campaigns a week, lifting campaign revenue per recipient by 192% in 60 days at full retail price.
           </p>
         </div>
         <div class="card">
