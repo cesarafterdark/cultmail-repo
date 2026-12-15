@@ -90,35 +90,50 @@
     }
 
     /* Audience / Cult Mechanics */
-    .mechanism-list {
-      list-style: none;
-      border-top: 1px solid var(--border);
-      margin-top: 28px;
+    .mechanism-band {
+      background: var(--text);
+      color: var(--bg);
+      padding: 52px 36px;
+      border-radius: 4px;
+    }
+    .mechanism-band .eyebrow {
+      color: #ff8a80;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .mechanism-band h2 {
+      color: #fff;
+      margin-bottom: 36px;
+    }
+    .mechanism-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px 32px;
+      border-top: 1px solid #2e2e2e;
+      padding-top: 32px;
       text-align: left;
     }
-    .mechanism-list li {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      font-size: 16.5px;
-      line-height: 1.65;
-      color: var(--muted);
+    .mechanism-item-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ff8a80;
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
     }
-    .mechanism-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
+    .mechanism-item h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.3;
     }
-    .mechanism-list li::before {
-      content: "■";
-      color: var(--crimson);
-      font-size: 10px;
-      flex-shrink: 0;
-      transform: translateY(-2px);
-    }
-    .mechanism-list li strong {
-      color: var(--text);
+    .mechanism-item p {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #c9c5bc;
+      margin: 0;
     }
 
     .formula {
@@ -213,6 +228,7 @@
  
     @media (max-width: 640px) {
       .faq-dossier, .author-box { padding: 26px 20px; }
+      .mechanism-band { padding: 40px 22px; }
       .faq-a { padding-left: 0; }
     }
     @media (min-width: 640px) {
@@ -221,7 +237,7 @@
       .author-copy h2, .author-copy p { text-align: left; }
     }
     @media (min-width: 680px) {
-      .case-grid, .metric-grid { grid-template-columns: 1fr 1fr; }
+      .case-grid, .metric-grid, .mechanism-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -268,29 +284,32 @@
 
     <!-- AUDIENCE MECHANICS -->
     <section>
-      <h2>How I Wire Your List to Buy at Full Price</h2>
-      <ul class="mechanism-list">
-        <li>
-          <div>
-            <strong>[Pilar 1: Voz / Formato (ej. Plain-text founder notes)]:</strong> [Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].
+      <div class="mechanism-band">
+        <div class="eyebrow">The Cult Mechanism</div>
+        <h2>How I Wire Your List to Buy at Full Price</h2>
+        <div class="mechanism-grid">
+          <div class="mechanism-item">
+            <span class="mechanism-item-num">01 / FORMAT</span>
+            <h3>[Título corto Pilar 1 (ej. Plain-text founder notes)]</h3>
+            <p>[Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].</p>
           </div>
-        </li>
-        <li>
-          <div>
-            <strong>[Pilar 2: Entretenimiento / Historia (ej. Story-first emails)]:</strong> [Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].
+          <div class="mechanism-item">
+            <span class="mechanism-item-num">02 / HOOK</span>
+            <h3>[Título corto Pilar 2 (ej. Story-first emails)]</h3>
+            <p>[Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].</p>
           </div>
-        </li>
-        <li>
-          <div>
-            <strong>[Pilar 3: Polarización / Filtro (ej. Clear stands that repel freebie seekers)]:</strong> [Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].
+          <div class="mechanism-item">
+            <span class="mechanism-item-num">03 / FILTER</span>
+            <h3>[Título corto Pilar 3 (ej. Clear stands that repel freebie seekers)]</h3>
+            <p>[Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].</p>
           </div>
-        </li>
-        <li>
-          <div>
-            <strong>[Pilar 4: Identidad / Hábito (ej. Buying into a standard, not a markdown)]:</strong> [Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].
+          <div class="mechanism-item">
+            <span class="mechanism-item-num">04 / RETENTION</span>
+            <h3>[Título corto Pilar 4 (ej. Buying into a standard, not a markdown)]</h3>
+            <p>[Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].</p>
           </div>
-        </li>
-      </ul>
+        </div>
+      </div>
     </section>
  
     <!-- THE METRIC -->
