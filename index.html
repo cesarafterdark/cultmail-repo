@@ -88,6 +88,46 @@
       background: var(--tint); border-left: 3.5px solid var(--crimson);
       padding: 22px 24px; margin-top: 28px; font-size: 16.5px; text-align: left;
     }
+
+    /* Audience / Cult Mechanics */
+    .mechanism-block {
+      margin-top: 32px;
+      text-align: left;
+    }
+    .mechanism-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+    .mechanism-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+    .mechanism-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .mechanism-list li::before {
+      content: "■";
+      color: var(--crimson);
+      font-size: 10px;
+      flex-shrink: 0;
+      transform: translateY(-2px);
+    }
+    .mechanism-list li strong {
+      color: var(--text);
+    }
+
     .formula {
       font-family: Georgia, serif; font-size: clamp(18px, 3vw, 22px); font-weight: 700;
       background: var(--text); color: #fff; padding: 18px 22px; border-radius: 4px; margin: 24px 0;
@@ -230,6 +270,31 @@
       </p>
       <div class="callout-box">
         <strong>My rule is simple:</strong> Price shoppers who only buy with a 20% code don't belong to your brand. They belong to the discount aisle. When your emails read like sharp, entertaining notes from the founder instead of a corporate catalog, subscribers look forward to opening them and buy at full price.
+      </div>
+      <div class="mechanism-block">
+        <h3 class="mechanism-title">[Subtítulo: Cómo convierto cazadores de ofertas en compradores fieles]</h3>
+        <ul class="mechanism-list">
+          <li>
+            <div>
+              <strong>[Pilar 1: Voz / Formato (ej. Plain-text founder notes)]:</strong> [Explica qué haces distinto a un banner genérico y por qué eso hace que abran tus correos].
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>[Pilar 2: Entretenimiento / Historia (ej. Story-first emails)]:</strong> [Explica cómo usas historias o ángulos cotidianos para que lean por gusto en vez de esperar un cupón].
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>[Pilar 3: Polarización / Filtro (ej. Clear stands that repel freebie seekers)]:</strong> [Explica cómo tus posturas filtran a los que solo buscan descuentos y atraen compradores reales].
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>[Pilar 4: Identidad / Hábito (ej. Buying into a standard, not a markdown)]:</strong> [Explica cómo conectas el producto con la identidad del cliente para que recompre a precio lleno].
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
  
@@ -406,7 +471,6 @@
             </p>
           </div>
 
-          
           <div class="faq-item">
             <div class="faq-q">What happens after you win the split test?</div>
             <p class="faq-a">
