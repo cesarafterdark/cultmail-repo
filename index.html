@@ -90,7 +90,7 @@
       padding: 22px 24px; margin-top: 28px; font-size: 16.5px; text-align: left;
     }
 
-    /* Cult Mechanism: Full-Bleed High-Contrast Band */
+    /* Cult Mechanism: Full-Bleed Editorial Contrast Band */
     .cult-band {
       width: 100vw;
       margin-left: calc(50% - 50vw);
@@ -102,16 +102,16 @@
       text-align: center;
     }
     .cult-band-inner {
-      max-width: 610px;
+      max-width: 580px;
       margin: 0 auto;
     }
     .cult-pill {
       display: inline-block;
       background: #fff0a0;
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 2px;
@@ -119,89 +119,43 @@
     }
     .cult-band h2 {
       color: #fff;
-      margin-bottom: 20px;
+      margin-bottom: 32px;
     }
     .cult-band h2 .band-hl {
       display: inline-block;
       background: #fff0a0;
       color: var(--text);
-      padding: 0 10px 3px;
-      line-height: 1.08;
+      padding: 1px 10px 4px;
+      line-height: 1.06;
     }
-    .cult-band-accent {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.55;
-      color: #fff;
-      margin-bottom: 32px;
-      text-wrap: balance;
-    }
-    .cult-rules {
-      list-style: none;
-      counter-reset: rule;
-      margin: 0 auto 32px;
-      text-align: center;
-    }
-    .cult-rules li {
-      counter-increment: rule;
-      padding: 24px 0;
-      border-top: 1px solid #3a3a3a;
+    .cult-p {
       font-size: 16.5px;
-      line-height: 1.62;
-      color: #e2dfd7;
+      line-height: 1.68;
+      color: #e6e3dc;
+      margin-bottom: 24px;
     }
-    .cult-rules li:first-child {
-      padding-top: 0;
-      border-top: none;
-    }
-    .cult-rules li:last-child {
-      padding-bottom: 0;
-    }
-    .cult-rules li::before {
-      content: counter(rule, decimal-leading-zero);
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #ff8a80;
-      margin-bottom: 6px;
-    }
-    .cult-rules strong {
-      display: block;
+    .cult-accent {
+      font-size: 18.5px;
+      font-weight: 500;
+      line-height: 1.55;
       color: #fff0a0;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 3px;
+      margin-bottom: 24px;
     }
     .cult-arrow {
       display: block;
-      font-size: 18px;
-      color: #8f8b80;
-      margin: 24px 0 12px;
+      font-size: 16px;
+      color: #e6e3dc;
+      margin: 22px 0 14px;
     }
-    .cult-punch {
+    .cult-closing {
       display: inline-block;
       font-size: 18.5px;
       font-weight: 700;
       color: #fff;
-      border-bottom: 2px solid #fff;
-      padding-bottom: 3px;
-      text-wrap: balance;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
     }
-    .cult-cta-wrap { margin-top: 36px; }
-    .cult-cta {
-      display: inline-block;
-      background: #fff0a0;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-      padding: 15px 28px;
-      border-radius: 4px;
-      transition: background .2s;
-    }
-    .cult-cta:hover { background: #fff; }
 
     .formula {
       font-family: Georgia, serif; font-size: clamp(18px, 3vw, 22px); font-weight: 700;
@@ -349,41 +303,34 @@
       </div>
     </section>
 
-    <!-- AUDIENCE MECHANICS: FULL-BLEED CONTRAST BAND -->
+    <!-- AUDIENCE MECHANICS: FULL-BLEED EDITORIAL PROSE -->
     <section class="cult-band">
       <div class="cult-band-inner">
         <div class="cult-pill">The Cult Mechanism</div>
         <h2>How I Wire Your List to Buy at <span class="band-hl">FULL PRICE</span></h2>
 
-        <p class="cult-band-accent">
-          Here is what happens when you replace promo blasts with four simple rules:
+        <p class="cult-p">
+          Instead of heavy HTML banners that get buried in Promotions, I send minimalist, plain-text notes that read like a personal letter from the founder.
         </p>
 
-        <ul class="cult-rules">
-          <li>
-            <strong>Minimalist, copy-focused emails</strong>
-            No banners, no wall of product tiles. One column, one idea, and one link, so the words do the selling.
-          </li>
-          <li>
-            <strong>Story-first openings</strong>
-            Every send opens with a real story or an everyday observation, never a discount. People read it because it's worth reading.
-          </li>
-          <li>
-            <strong>Clear stands that repel freebie seekers</strong>
-            A firm point of view on price and quality pushes away coupon-only buyers and attracts the ones who share your standards.
-          </li>
-          <li>
-            <strong>Buying into a standard, not a markdown</strong>
-            I tie the product to who your customer is, so reordering at full price feels like staying true to themselves.
-          </li>
-        </ul>
+        <p class="cult-accent">
+          People actually open them, and read every word.
+        </p>
+
+        <p class="cult-p">
+          Every send opens with a real story or an everyday observation, never a coupon code. Subscribers start looking forward to your name in their inbox because the emails are worth reading <em>even when they aren't shopping</em>.
+        </p>
+
+        <p class="cult-p">
+          Taking a clear stand on quality and refusing to play the discount game pushes freebie seekers off your list and pulls true believers closer.
+        </p>
+
+        <p class="cult-accent">
+          When you tie your product to who your customer is, reordering stops feeling like a transaction.
+        </p>
 
         <span class="cult-arrow" aria-hidden="true">↓</span>
-        <div class="cult-punch">They buy at full price—or they unsubscribe.</div>
-
-        <div class="cult-cta-wrap">
-          <a href="#audit" class="cult-cta">Test it on your own list →</a>
-        </div>
+        <div class="cult-closing">Buying at full price becomes their standard.</div>
       </div>
     </section>
 
