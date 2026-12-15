@@ -15,10 +15,10 @@
       --bg: #faf9f6; --tint: #f2efe8; --surface: #fff; --text: #141414; --muted: #474747;
       --border: #dedad0; --hover: #2e2e2e; --crimson: #B8332A; --max-w: 760px;
     }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg); color: var(--text); padding: 0 20px;
+      background: var(--bg); color: var(--text); padding: 0 20px; overflow-x: clip;
       font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -30,6 +30,7 @@
       line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; margin-bottom: 24px; text-wrap: balance; text-align: center;
     }
     section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    section.no-border { border-bottom: none; }
     section > p,
     .faq-intro,
     .final-cta > .subhead {
@@ -89,54 +90,118 @@
       padding: 22px 24px; margin-top: 28px; font-size: 16.5px; text-align: left;
     }
 
-    /* Cult Mechanism: receipt */
-    .mechanism .eyebrow { text-align: center; color: var(--crimson); margin-bottom: 12px; }
-    .receipt {
-      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Courier New", monospace;
-      position: relative; max-width: 440px; margin: 48px auto 8px;
-      background: var(--surface); color: var(--text);
-      padding: 34px 28px 30px; font-family: var(--mono); font-size: 14.5px; line-height: 1.55;
-      text-align: left;
-      filter: drop-shadow(0 1px 1px rgba(20,20,20,.18)) drop-shadow(0 12px 20px rgba(20,20,20,.07));
+    /* Cult Mechanism: Full-Bleed High-Contrast Band */
+    .cult-band {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      background: var(--text);
+      color: #f5f4f0;
+      padding: 76px 20px;
+      border-bottom: none;
+      text-align: center;
     }
-    .receipt::before, .receipt::after {
-      content: ""; position: absolute; left: 0; right: 0; height: 8px;
-      background-repeat: repeat-x; background-size: 16px 8px;
+    .cult-band-inner {
+      max-width: 610px;
+      margin: 0 auto;
     }
-    .receipt::before {
-      top: -7px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8L8 0l8 8z' fill='%23fff'/%3E%3C/svg%3E");
+    .cult-pill {
+      display: inline-block;
+      background: #fff0a0;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 20px;
     }
-    .receipt::after {
-      bottom: -7px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0l8 8 8-8z' fill='%23fff'/%3E%3C/svg%3E");
+    .cult-band h2 {
+      color: #fff;
+      margin-bottom: 20px;
     }
-    .receipt p, .receipt h3 { margin: 0; }
-    .r-head { text-align: center; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1.5px dashed var(--text); }
-    .r-brand { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
-    .r-brand span { color: var(--crimson); }
-    .r-sub { margin-top: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
-    .r-item + .r-item { margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); }
-    .r-line { display: flex; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-    .r-leader { flex: 1 1 20px; min-width: 12px; border-bottom: 2px dotted #b9b4a6; transform: translateY(-3px); }
-    .r-line .r-price { color: var(--crimson); }
-    .r-item h3 { font-size: 15.5px; font-weight: 700; line-height: 1.35; margin: 6px 0 4px; }
-    .r-item p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
-    .r-zero { margin-top: 20px; padding-top: 18px; border-top: 1.5px dashed var(--text); }
-    .r-zero .r-price { color: var(--text); }
-    .r-total {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      margin-top: 18px; padding-top: 14px; border-top: 4px double var(--text);
-      font-size: 20px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase;
+    .cult-band h2 .band-hl {
+      display: inline-block;
+      background: #fff0a0;
+      color: var(--text);
+      padding: 0 10px 3px;
+      line-height: 1.08;
     }
-    .r-total span:last-child { color: var(--crimson); }
-    .r-foot { text-align: center; margin-top: 26px; }
-    .r-stamp {
-      display: inline-block; transform: rotate(-7deg);
-      border: 3px double var(--crimson); color: var(--crimson);
-      padding: 6px 16px; font-size: 18px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+    .cult-band-accent {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: #fff;
+      margin-bottom: 32px;
+      text-wrap: balance;
     }
-    .r-thanks { margin-top: 20px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .cult-rules {
+      list-style: none;
+      counter-reset: rule;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+    .cult-rules li {
+      counter-increment: rule;
+      padding: 24px 0;
+      border-top: 1px solid #3a3a3a;
+      font-size: 16.5px;
+      line-height: 1.62;
+      color: #e2dfd7;
+    }
+    .cult-rules li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+    .cult-rules li:last-child {
+      padding-bottom: 0;
+    }
+    .cult-rules li::before {
+      content: counter(rule, decimal-leading-zero);
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ff8a80;
+      margin-bottom: 6px;
+    }
+    .cult-rules strong {
+      display: block;
+      color: #fff0a0;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .cult-arrow {
+      display: block;
+      font-size: 18px;
+      color: #8f8b80;
+      margin: 24px 0 12px;
+    }
+    .cult-punch {
+      display: inline-block;
+      font-size: 18.5px;
+      font-weight: 700;
+      color: #fff;
+      border-bottom: 2px solid #fff;
+      padding-bottom: 3px;
+      text-wrap: balance;
+    }
+    .cult-cta-wrap { margin-top: 36px; }
+    .cult-cta {
+      display: inline-block;
+      background: #fff0a0;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 4px;
+      transition: background .2s;
+    }
+    .cult-cta:hover { background: #fff; }
 
     .formula {
       font-family: Georgia, serif; font-size: clamp(18px, 3vw, 22px); font-weight: 700;
@@ -230,6 +295,7 @@
  
     @media (max-width: 640px) {
       .faq-dossier, .author-box { padding: 26px 20px; }
+      .cult-band { padding: 56px 20px; }
       .faq-a { padding-left: 0; }
     }
     @media (min-width: 640px) {
@@ -239,9 +305,6 @@
     }
     @media (min-width: 680px) {
       .case-grid, .metric-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 480px) {
-      .receipt { padding: 28px 20px 26px; font-size: 14px; }
     }
   </style>
 </head>
@@ -273,7 +336,7 @@
     </div>
  
     <!-- PROBLEM -->
-    <section>
+    <section class="no-border">
       <h2>You’re Raising Bargain-Bin Addicts, Not True Believers.</h2>
       <p class="long">
         Right now, every brand on Shopify has access to the exact same AI templates and drag-and-drop banners. Customers are blind to them, and Gmail's spam filters are aggressively punishing heavy, generic promotional blasts.
@@ -286,46 +349,40 @@
       </div>
     </section>
 
-    <!-- AUDIENCE MECHANICS: RECEIPT -->
-    <section class="mechanism">
-      <div class="eyebrow">The Cult Mechanism</div>
-      <h2>How I Wire Your List to Buy at Full Price</h2>
-      <p>Four things go into every email I write. Notice what's missing from the bill.</p>
+    <!-- AUDIENCE MECHANICS: FULL-BLEED CONTRAST BAND -->
+    <section class="cult-band">
+      <div class="cult-band-inner">
+        <div class="cult-pill">The Cult Mechanism</div>
+        <h2>How I Wire Your List to Buy at <span class="band-hl">FULL PRICE</span></h2>
 
-      <div class="receipt">
-        <div class="r-head">
-          <div class="r-brand">Cultmail<span>.</span></div>
-          <div class="r-sub">What goes into one full-price buyer</div>
-        </div>
+        <p class="cult-band-accent">
+          Here is what happens when you replace promo blasts with four simple rules:
+        </p>
 
-        <div class="r-item">
-          <div class="r-line"><span>01 Format</span><i class="r-leader"></i><span class="r-price">Included</span></div>
-          <h3>Minimalist, copy-focused emails</h3>
-          <p>No banners, no wall of product tiles. One column, one idea, one link, so the words do the selling.</p>
-        </div>
-        <div class="r-item">
-          <div class="r-line"><span>02 Hook</span><i class="r-leader"></i><span class="r-price">Included</span></div>
-          <h3>Story-first openings</h3>
-          <p>Every send opens with a small story or an everyday observation, never a discount. People read it because it's worth reading.</p>
-        </div>
-        <div class="r-item">
-          <div class="r-line"><span>03 Filter</span><i class="r-leader"></i><span class="r-price">Included</span></div>
-          <h3>Clear stands that repel freebie seekers</h3>
-          <p>A firm point of view on price and quality turns away coupon-only buyers and draws the ones who share your standards.</p>
-        </div>
-        <div class="r-item">
-          <div class="r-line"><span>04 Retention</span><i class="r-leader"></i><span class="r-price">Included</span></div>
-          <h3>Buying into a standard, not a markdown</h3>
-          <p>I tie the product to who your customer is, so reordering at full price feels like staying true to themselves.</p>
-        </div>
+        <ul class="cult-rules">
+          <li>
+            <strong>Minimalist, copy-focused emails</strong>
+            No banners, no wall of product tiles. One column, one idea, and one link, so the words do the selling.
+          </li>
+          <li>
+            <strong>Story-first openings</strong>
+            Every send opens with a real story or an everyday observation, never a discount. People read it because it's worth reading.
+          </li>
+          <li>
+            <strong>Clear stands that repel freebie seekers</strong>
+            A firm point of view on price and quality pushes away coupon-only buyers and attracts the ones who share your standards.
+          </li>
+          <li>
+            <strong>Buying into a standard, not a markdown</strong>
+            I tie the product to who your customer is, so reordering at full price feels like staying true to themselves.
+          </li>
+        </ul>
 
-        <div class="r-line r-zero"><span>Discount code</span><i class="r-leader"></i><span class="r-price">$0.00</span></div>
+        <span class="cult-arrow" aria-hidden="true">↓</span>
+        <div class="cult-punch">They buy at full price—or they unsubscribe.</div>
 
-        <div class="r-total"><span>Total</span><span>Full price</span></div>
-
-        <div class="r-foot">
-          <div class="r-stamp" aria-hidden="true">Paid in full</div>
-          <div class="r-thanks">Thank you for not asking for a coupon</div>
+        <div class="cult-cta-wrap">
+          <a href="#audit" class="cult-cta">Test it on your own list →</a>
         </div>
       </div>
     </section>
