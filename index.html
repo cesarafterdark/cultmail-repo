@@ -261,6 +261,17 @@
       padding: 4px 10px; border-radius: 3px; margin-top: 4px; flex-shrink: 0;
     }
 
+    /* Services */
+    .service-list { display: grid; gap: 22px; margin-top: 38px; }
+    .service { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--crimson); border-radius: 4px; padding: 30px 30px 28px; text-align: left; }
+    .service h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(24px, 3.8vw, 32px); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 8px; }
+    .service .service-lead { font-size: 18px; line-height: 1.55; color: var(--text); margin: 0 0 16px; }
+    .service ul { list-style: none; }
+    .service li { font-size: 16.5px; line-height: 1.65; color: var(--muted); margin-bottom: 10px; padding-left: 24px; position: relative; }
+    .service li:last-child { margin-bottom: 0; }
+    .service li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; color: var(--text); }
+    .service li strong { color: var(--text); }
+
     /* Test safety */
     .safety-box { background: var(--surface); border: 1.5px solid var(--text); border-top: 4px solid var(--crimson); border-radius: 4px; padding: 30px 28px; margin: 34px 0 10px; text-align: left; }
     .safety-box h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3.4vw, 28px); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 16px; }
@@ -501,32 +512,37 @@
 
     <!-- WHAT I DO -->
     <section class="no-border letter-cream">
-      <span class="kicker">What I Build</span>
-      <h2>Three Emails a Week. Six Flows. No Coupon Crutch.</h2>
+      <span class="kicker">What I Do</span>
+      <h2 class="xl">Three Services. One Goal: More Revenue Per Subscriber.</h2>
       <div class="letter">
-        <p class="cadence-center">Three things inside your Klaviyo... judged by revenue, not aesthetics.</p>
+        <p class="cadence-center">Everything happens inside your Klaviyo, and everything is judged by revenue, not aesthetics.</p>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="card-num">01 / Campaigns</span>
-          <h3>Three Hand-Written Sends Every Week</h3>
-          <p>
-            I handle research, angles, copy, and Klaviyo scheduling for three weekly campaigns. Every send is judged strictly by revenue per recipient at full retail price. If it only sells with a coupon, it counts as a loss.
-          </p>
+      <div class="service-list">
+        <div class="service">
+          <h3>I write your newsletters.</h3>
+          <p class="service-lead">Three hand-written campaigns a week, in your founder's voice.</p>
+          <ul>
+            <li><strong>Research:</strong> I mine your reviews, support tickets and survey answers for angles.</li>
+            <li><strong>Copy and scheduling:</strong> every send written and scheduled in your Klaviyo.</li>
+            <li><strong>Judged by revenue per recipient</strong> at full retail price. If it only sells with a coupon, it counts as a loss.</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="card-num">02 / Flows</span>
-          <h3>Revenue That Runs While You Sleep</h3>
-          <p>
-            I rebuild your 6 core Klaviyo flows (Welcome, Abandoned Checkout, Browse Abandonment, Post-Purchase, Win-Back, and Sunset) and judge each one by the revenue it earns per recipient. A flow that doesn't earn gets rewritten or removed.
-          </p>
+        <div class="service">
+          <h3>I optimize your Klaviyo automation flows.</h3>
+          <p class="service-lead">I rebuild the six flows that earn while you sleep.</p>
+          <ul>
+            <li><strong>The six flows:</strong> Welcome, Abandoned Checkout, Browse Abandonment, Post-Purchase, Win-Back and Sunset.</li>
+            <li><strong>Each flow judged by revenue per recipient.</strong> A flow that doesn't earn gets rewritten or removed.</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="card-num">03 / Deliverability</span>
-          <h3>Mail That Lands Is Mail That Earns</h3>
-          <p>
-            Email that doesn't reach the inbox earns $0. I clean dead segments and protect your sender reputation, so more of what I write gets seen and your odds of reaching the main inbox go up.
-          </p>
+        <div class="service">
+          <h3>I check and optimize your deliverability.</h3>
+          <p class="service-lead">Email that doesn't reach the inbox earns $0.</p>
+          <ul>
+            <li><strong>Sending setup check:</strong> SPF, DKIM and DMARC.</li>
+            <li><strong>List cleanup:</strong> I remove dead segments that drag your sender reputation down.</li>
+            <li><strong>Complaint monitoring:</strong> I watch spam complaint rates so more of what I write gets seen.</li>
+          </ul>
         </div>
       </div>
       <div class="letter">
